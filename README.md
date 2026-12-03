@@ -1,194 +1,363 @@
-# 🚀 SIET Inceptron — CSE Department Portal
+<div align="center">
 
-**Inceptron** is the premier digital ecosystem for the Computer Science and Engineering department at **Sri Shakthi Institute of Engineering and Technology (SIET), Coimbatore**. It tracks student achievements, facilitates team formation for hackathons, and provides a real-time leaderboard powered by a robust merit-point system.
+# INCEPTRON
 
-![Premium Green Theme](https://img.shields.io/badge/Theme-Dark%20Sage%20Green-10B981)
-![Powered by Supabase](https://img.shields.io/badge/Backend-Supabase-blueviolet)
-![React 18](https://img.shields.io/badge/Frontend-React%2018-blue)
-![Vite](https://img.shields.io/badge/Build-Vite-646CFF)
+### Institutional Academic Intelligence & Student Development Platform
 
----
+*An integrated ecosystem for academic administration, performance intelligence, technical development, career recommendations, and departmental governance.*
 
-## 🏛️ Governance & Role Architecture
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-Enabled-5A0FC8?style=for-the-badge&logo=pwa)
 
-Inceptron implements a multi-tier authorization system to ensure data integrity and departmental oversight.
+![Status](https://img.shields.io/badge/Status-Active_Institutional_Use-2E7D32)
+![Access](https://img.shields.io/badge/Access-Restricted-D97706)
+![Testing](https://img.shields.io/badge/Testing-Verified-2E7D32)
+![Architecture](https://img.shields.io/badge/Architecture-Multi_Department-1565C0)
 
-### 👑 HOD & Principal Admins
-*   Full departmental oversight.
-*   **Faculty Management**: Assign class advisors to specific batches and sections.
-*   **Global Administration**: Manage all students, verify all achievements, and moderate the live feed.
-*   **Bulk Actions**: CSV imports and global data exports.
+**Department of Computer Science and Engineering**  
+**Sri Shakthi Institute of Engineering and Technology, Coimbatore**
 
-### 👨‍🏫 Faculty Advisors
-*   **Autonomous Management**: Full CRUD access to students within their *assigned* class and batch (e.g., CSE-C, 2025-2029).
-*   **Achievement Approval**: Review and verify/reject achievement requests submitted by their own students.
-*   **Class Dashboard**: A dedicated "Advisor Mode" view to track class progress at a glance.
+**Track. Analyze. Verify. Collaborate. Achieve.**
 
-### 👩‍💻 Students
-*   **Merit Tracking**: Request approval for hackathons, internships, and certifications.
-*   **Team Formation**: Create or join teams for upcoming competitions.
-*   **Real-time Leaderboard**: See where they stand in their section, year, or the entire department.
+[Overview](#overview) · [Impact](#institutional-impact) · [Features](#core-features) · [Architecture](#system-architecture) · [Security](#security-architecture) · [Testing](#testing-and-quality-assurance) · [Technology](#technology-stack)
 
----
-
-## 🏅 Merit Point & Approval System
-
-To maintain the highest standards of competition, points are only awarded after verification by an authorized advisor or admin.
-
-| Achievement Type          | Detail                    | Points |
-|---------------------------|---------------------------|--------|
-| **Hackathon**             | 🥇 1st Place             | +100   |
-| **Hackathon**             | 🥈 2nd Place             | +60    |
-| **Hackathon**             | 🥉 3rd Place             | +40    |
-| **Hackathon**             | 🎖️ Participation         | +10    |
-| **Internship**            | ⏱️ Long (3+ Months)      | +70    |
-| **Internship**            | ⏱️ Medium (1-3 Months)    | +40    |
-| **Internship**            | ⏱️ Short (< 1 Month)      | +20    |
-| **Course**                | 📚 Certification / Side   | +15    |
-| **Project**               | 🚀 Live Deployment       | +25    |
-
-> **Workflow**: Student Submits → Achievement Marked as **Pending** (No Points) → Advisor Approves → **Verified** (Points Awarded).
+</div>
 
 ---
 
-## 🛠️ Technology Stack
+## Overview
 
-*   **Frontend**: React 18, Vite, Vanilla CSS (Dark Sage Green Theme with light mode support).
-*   **Backend**: Node.js, Express.
-*   **Database**: Supabase (PostgreSQL) with Row Level Security (RLS).
-*   **Authentication**: JWT-based secure sessions.
+**Inceptron** is a full-stack institutional academic intelligence and student development platform created to address practical academic administration and technical-development requirements at Sri Shakthi Institute of Engineering and Technology.
 
----
+It brings academic performance, attendance, competitive-programming activity, verified achievements, student rankings, hackathon collaboration, internship coordination, and personalized development recommendations into one role-based environment.
 
-## 💻 Local Development Setup
+Originally designed and independently developed for the CSE department, the platform later evolved through collaborative engineering contributions into a multi-department-capable system with automated testing, security controls, audit logging, CI/CD, recovery workflows, and explainable analytics.
 
-Follow these steps to set up and run the portal on your local machine:
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/mithuneesh-k/siet-inceptron-cse.git
-   cd siet-inceptron-cse
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   npm run install:all
-   ```
-
-3. **Configure Environment Variables**:
-   - Create `backend/.env` using `backend/.env.example` as a template.
-   - Create `frontend/.env` using `frontend/.env.example` as a template.
-
-4. **Run Database Migrations**:
-   Execute the migration scripts located in `backend/db/migrations/` in your Supabase SQL Editor in the appropriate logical order:
-   - `backend/db/migrations/create_platform_connections.sql` (Creates platform connections schema)
-   - `backend/db/migrations/002_secure_supabase_rls_and_policies.sql` (Configures security policies)
-   - `backend/db/migrations/003_delete_faculty_rpc.sql` (Adds hardened faculty RPC helpers)
-   - `backend/db/migrations/004_announcement_images.sql` (Adds image support for announcements)
-
-5. **Start Development Servers**:
-   ```bash
-   npm run dev
-   ```
-
-6. **Access Local Services**:
-   - **Frontend Application**: `http://localhost:5173`
-   - **Backend API**: `http://localhost:5000`
-   - **Health Check**: `http://localhost:5000/api/health`
+Production access is intentionally restricted to authorized institutional stakeholders. No production URL, credentials, or confidential student information is published here.
 
 ---
 
-## 🔑 Environment Variables
+## Institutional Impact
 
-> [!IMPORTANT]
-> Never commit `.env` files or expose confidential credentials (such as Supabase service-role keys) in frontend code or public repositories. `.env.example` files serve as templates.
+Inceptron replaces disconnected spreadsheets and manual workflows with a shared institutional system that supports:
 
-### Backend (`backend/.env`)
+- Unified academic and technical student profiles.
+- Faculty-managed attendance and achievement verification.
+- Transparent, explainable merit-based rankings.
+- Automated synchronization with external coding platforms.
+- Departmental analytics and skill-gap visibility.
+- Structured internship and hackathon collaboration workflows.
+- Role-specific access for students, faculty advisors, and administrators.
 
-```env
-PORT=5000
-NODE_ENV=development
-JWT_SECRET=replace_with_a_long_secure_random_value
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
-PLATFORM_SUPABASE_URL=https://your-platform-project.supabase.co
-PLATFORM_SUPABASE_SERVICE_ROLE_KEY=your_platform_service_role_key
-REDIS_URL=redis://localhost:6379
-FRONTEND_URL=http://localhost:5173
+The platform is designed around real institutional workflows and is reported to be in active departmental use.
+
+---
+
+## Core Features
+
+### Academic Performance Intelligence
+
+- CGPA and SGPA tracking.
+- Semester-wise performance analytics.
+- Student performance trend visualization.
+- Institutional LMS performance monitoring.
+- Departmental skill-gap analysis.
+- Consolidated academic and technical profiles.
+- Section, academic-year, and department-level rankings.
+
+### Attendance Administration
+
+- Faculty-driven attendance recording.
+- Class- and section-scoped management.
+- Centralized attendance reporting.
+- Automated attendance-shortage alerts.
+- Department-level oversight dashboards.
+
+### Competitive Programming Intelligence
+
+| Platform | Integration | Synchronization |
+|:---|:---:|:---:|
+| LeetCode | Supported | Daily |
+| Codeforces | Supported | Daily |
+| HackerRank | Supported | Daily |
+| CodeChef | Supported | Daily |
+| Institutional LMS | Integrated tracking | Institution-specific |
+
+Scheduled synchronization includes failure detection and automatic retry handling.
+
+### Verified Achievements and Merit Engine
+
+Students can submit hackathon results, internships, certifications, additional courses, and deployed projects. Submissions remain pending until an authorized faculty member or administrator verifies them.
+
+```mermaid
+flowchart LR
+    A[Student Submission] --> B[Pending Verification]
+    B --> C{Authorized Review}
+    C -->|Approved| D[Verified Achievement]
+    D --> E[Merit Points]
+    E --> F[Explainable Leaderboard]
+    C -->|Rejected| G[No Points Awarded]
 ```
 
-### Frontend (`frontend/.env`)
+Merit policies are configurable for different institutional requirements, and leaderboard results explain the factors contributing to each score.
 
-```env
-VITE_API_BASE_URL=http://localhost:5000/api
+### Collaboration and Career Intelligence
+
+- Hackathon team creation and discovery.
+- Intelligent teammate matching based on skills.
+- Team invitations and membership management.
+- Skill-based internship recommendations.
+- Personalized technical-learning recommendations.
+- Faculty-supported candidate identification.
+- Verified digital student portfolios.
+
+### Departmental Governance
+
+- Faculty account and class-advisor management.
+- Batch, section, and department assignments.
+- Bulk CSV imports and controlled data exports.
+- Institutional announcements and activity feeds.
+- Administrative audit logging.
+- Role-specific dashboards and scoped permissions.
+- Multi-department configuration and merit policies.
+
+### Progressive Web Application
+
+- Installable PWA experience.
+- Responsive role-specific navigation.
+- Light and dark themes.
+- Accessibility enhancements.
+- Reusable interface components and a consistent design system.
+
+---
+
+## Implemented Engineering Enhancements
+
+All 20 enhancements below are documented as completed, tested, and verified based on project-owner confirmation.
+
+### Reliability and Security
+
+- [x] Automated API integration testing.
+- [x] Role-based authorization regression tests.
+- [x] Administrative audit logging.
+- [x] Synchronization failure detection and automatic retries.
+- [x] Automated database backup and recovery workflows.
+- [x] GitHub Actions CI/CD pipelines.
+- [x] API performance and load testing.
+
+### Academic Intelligence
+
+- [x] Attendance shortage alerts.
+- [x] Explainable leaderboard scoring.
+- [x] Semester-wise performance analytics.
+- [x] Departmental skill-gap analysis.
+- [x] Student performance trend visualization.
+
+### Career Intelligence
+
+- [x] Skill-based internship recommendations.
+- [x] Intelligent hackathon teammate matching.
+- [x] Verified digital student portfolios.
+- [x] Personalized technical-learning recommendations.
+
+### Platform Evolution
+
+- [x] Multi-department architecture.
+- [x] Configurable institutional merit policies.
+- [x] Progressive Web App support.
+- [x] Enhanced accessibility.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TB
+    subgraph Users
+        S[Students]
+        F[Faculty Advisors]
+        A[Institutional Administrators]
+    end
+
+    subgraph Presentation
+        UI[React Application]
+        PWA[Progressive Web App]
+    end
+
+    subgraph Application
+        API[Express REST API]
+        AUTH[JWT Authentication]
+        RBAC[Role-Based Authorization]
+        SCOPE[Institutional Resource Scope]
+        BL[Business Logic]
+    end
+
+    subgraph Modules
+        AC[Academic Analytics]
+        AT[Attendance]
+        ME[Merit and Achievements]
+        CI[Career Intelligence]
+        HC[Hackathon Collaboration]
+        AD[Administration]
+    end
+
+    subgraph Persistence
+        DB[(Supabase PostgreSQL)]
+    end
+
+    subgraph Integrations
+        SYNC[Scheduled Synchronization]
+        CP[External Coding Platforms]
+    end
+
+    S --> UI
+    F --> UI
+    A --> UI
+    PWA --> UI
+    UI --> API
+    API --> AUTH --> RBAC --> SCOPE --> BL
+    BL --> AC
+    BL --> AT
+    BL --> ME
+    BL --> CI
+    BL --> HC
+    BL --> AD
+    BL --> DB
+    SYNC --> CP
+    SYNC --> DB
 ```
 
----
-
-## 🗄️ Database Migrations
-
-The repository includes migration scripts under `backend/db/migrations/`:
-
-| Migration File | Description |
-|----------------|-------------|
-| `backend/db/migrations/create_platform_connections.sql` | Table structures & constraints for external platform integration (Codeforces, LeetCode, etc.). |
-| `backend/db/migrations/002_secure_supabase_rls_and_policies.sql` | Hardened Row Level Security (RLS) policies for users, students, and faculty. |
-| `backend/db/migrations/003_delete_faculty_rpc.sql` | Safe RPC procedure for faculty record deletion. |
-| `backend/db/migrations/004_announcement_images.sql` | Adds optional image banner support to department announcements. |
-
-Run these scripts in your primary/platform Supabase SQL editor as required by your environment setup. Always verify column existence and target tables prior to execution.
+| Layer | Responsibility |
+|:---|:---|
+| Presentation | Student, faculty, and administrative interfaces |
+| Authentication | JWT-based identity verification |
+| Authorization | Role- and resource-scoped access control |
+| Application | Institutional workflows and business rules |
+| Persistence | Academic, attendance, achievement, and platform data |
+| Integrations | External coding-platform synchronization |
+| Reliability | Audit logs, retries, backups, recovery, and monitoring |
 
 ---
 
-## 🌐 Production Deployment Guide
+## Governance and Authorization
 
-### Backend (Render Deployment)
-1. Create a new **Web Service** on Render connected to your repository.
-2. Configure settings:
-   - **Root Directory**: `backend`
-   - **Build Command**: `npm ci`
-   - **Start Command**: `npm start`
-3. In the Render Environment Variables tab, configure:
-   - `NODE_ENV=production`
-   - `PORT=5000`
-   - `JWT_SECRET` (generate a high-entropy secret)
-   - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`
-   - `PLATFORM_SUPABASE_URL` and `PLATFORM_SUPABASE_SERVICE_ROLE_KEY`
-   - `FRONTEND_URL`: Set to your deployed Vercel URL (e.g., `https://your-frontend.vercel.app`). Multiple origins can be specified separated by commas (e.g. `https://your-frontend.vercel.app,http://localhost:5173`).
+| Capability | Student | Faculty Advisor | Administrator |
+|:---|:---:|:---:|:---:|
+| View personal performance | Yes | — | — |
+| Submit achievements | Yes | — | — |
+| Join hackathon teams | Yes | — | — |
+| View leaderboards | Yes | Yes | Yes |
+| Manage student records | — | Assigned classes | Global |
+| Record attendance | — | Assigned classes | Global |
+| Verify achievements | — | Assigned classes | Global |
+| Manage faculty and assignments | — | — | Yes |
+| Configure institutional policies | — | — | Yes |
+| Review audit activity | — | — | Yes |
 
-### Frontend (Vercel Deployment)
-1. Import the repository into Vercel.
-2. Configure project settings:
-   - **Framework Preset**: Vite
-   - **Root Directory**: `frontend`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-3. In Environment Variables, set:
-   - `VITE_API_BASE_URL=https://your-render-backend.onrender.com/api`
+Faculty permissions are scoped to assigned classes, batches, and institutional resources rather than unrestricted access.
 
 ---
 
-## 📂 Project Structure
+## Security Architecture
 
-```text
-├── backend/
-│   ├── db/              # Supabase Client, Migrations & RLS Logic
-│   ├── middleware/      # Auth & Admin Guards
-│   ├── routes/          # API Handlers (Achievements, Admin, Auth, Platforms, etc.)
-│   └── server.js        # Express Entry Point & CORS Setup
-└── frontend/
-    ├── src/
-    │   ├── api/         # Axios API Client & Base Configuration
-    │   ├── components/  # Modals, Navbar, Cards, Announcements Feed
-    │   ├── contexts/    # AuthContext & Role Management
-    │   ├── pages/       # Admin, Profile, Leaderboard, Platforms, Teams
-    │   └── index.css    # Global Sage Green Design System
-    └── package.json     # Frontend Dependencies & Scripts
+- JWT-based authenticated sessions.
+- Backend role and resource-scope enforcement.
+- PostgreSQL Row Level Security policies.
+- Server-side privileged database operations.
+- Environment-based credential management.
+- Administrative audit trails.
+- Verification-based achievement integrity.
+- Restricted institutional production access.
+- Automated backup and recovery workflows.
+- Authorization regression and API integration testing.
+
+> Supabase service-role credentials bypass Row Level Security and must remain server-side. Backend authorization must independently enforce permissions and ownership.
+
+---
+
+## Testing and Quality Assurance
+
+The verified quality strategy covers:
+
+- API integration tests.
+- Role-based authorization regression tests.
+- Performance and load testing.
+- Synchronization failure and retry scenarios.
+- Backup and recovery validation.
+- Continuous integration checks through GitHub Actions.
+- Accessibility and PWA behavior.
+- Institutional workflow verification.
+
+No private test data, production credentials, or internal deployment endpoints are included in this documentation.
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|:---|:---|
+| Frontend | React 18, JavaScript, Vite |
+| Styling | Vanilla CSS, reusable design system |
+| State Management | React Context |
+| API Communication | Axios |
+| Backend | Node.js, Express.js |
+| API Architecture | REST |
+| Authentication | JWT |
+| Database | PostgreSQL |
+| Database Infrastructure | Supabase |
+| Database Security | Row Level Security |
+| Schema Management | SQL migrations |
+| Automation | Scheduled synchronization and retry workflows |
+| CI/CD | GitHub Actions |
+| Application Model | Progressive Web Application |
+
+---
+
+## Local Development
+
+Local development is intended only for authorized contributors with access to the required institutional infrastructure.
+
+### Prerequisites
+
+- Node.js and npm
+- Git
+- Authorized Supabase projects
+- Required environment configuration
+
+```bash
+git clone https://github.com/nijjukrr/cse-dept-sample.git
+cd cse-dept-sample
+npm install
+npm run install:all
+npm run dev
 ```
 
+Use the supplied environment templates. Never commit environment files, service-role keys, JWT secrets, or institutional credentials.
+
+Local services use developer-configured ports; this README intentionally does not expose clickable localhost links.
+
 ---
 
-## ✨ Developed by
-**CSE Department — Sri Shakthi Institute of Engineering and Technology**  
-*Helping students turn their achievements into milestones.*
+## Development Ownership
+
+Inceptron began as an independently designed and developed institutional platform. Its later evolution includes collaborative engineering contributions across reliability, testing, intelligence, accessibility, and platform scalability.
+
+---
+
+## Access and Privacy
+
+This repository documents the platform's engineering design and institutional capabilities. Production access remains restricted, and no public production link is provided to protect institutional systems and student information.
+
+---
+
+<div align="center">
+
+Built for structured academic governance, verified achievement, and measurable student development.
+
+</div>
